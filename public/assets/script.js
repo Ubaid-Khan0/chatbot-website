@@ -32,6 +32,101 @@ const revealObserver = 'IntersectionObserver' in window
 document.querySelectorAll('.reveal').forEach(element => revealObserver ? revealObserver.observe(element) : element.classList.add('visible'));
 document.querySelectorAll('[data-year]').forEach(element => { element.textContent = new Date().getFullYear(); });
 
+const heroChatDemo = document.querySelector('.home-visual .chat-demo');
+if (heroChatDemo) {
+  const assetReference = document.querySelector('link[rel="icon"]')?.href || location.href;
+  const heroVideo = document.createElement('video');
+  heroVideo.className = 'hero-night-video';
+  heroVideo.src = new URL('nexum-ai-night-support.mp4?v=657bf9ab', assetReference).href;
+  heroVideo.poster = new URL('campaign-always-on.jpeg', assetReference).href;
+  heroVideo.autoplay = true;
+  heroVideo.muted = true;
+  heroVideo.loop = true;
+  heroVideo.playsInline = true;
+  heroVideo.preload = 'metadata';
+  heroVideo.setAttribute('aria-label', 'Nexum AI replying to customers while the business owner rests');
+  const heroVideoFrame = document.createElement('div');
+  heroVideoFrame.className = 'hero-video-frame';
+  heroVideoFrame.append(heroVideo);
+  heroChatDemo.replaceWith(heroVideoFrame);
+  heroVideo.play().catch(() => {});
+}
+
+const chatDemo = document.querySelector('.chat-demo');
+if (chatDemo) {
+  const chatBody = chatDemo.querySelector('.chat-body');
+  const conversations = {
+    support: ['I need help choosing the right service.', 'I can explain the options, answer common questions, and route you to the right specialist.'],
+    leads: ['Can you help me find the best package?', 'Yes. I can ask a few focused questions, recommend a starting point, and send the details to the sales team.'],
+    bookings: ['I would like to arrange a consultation.', 'I can collect your preferred time and details, then guide you to the booking step.']
+  };
+  chatDemo.querySelectorAll('[data-chat-action]').forEach(control => control.addEventListener('click', () => {
+    const conversation = conversations[control.dataset.chatAction];
+    if (!conversation) return;
+    chatDemo.querySelectorAll('[data-chat-action]').forEach(button => button.classList.toggle('active', button === control));
+    chatBody.classList.remove('is-switching');
+    void chatBody.offsetWidth;
+    chatBody.innerHTML = `<div class="bubble">Hi! What would you like help with today?</div><div class="bubble user">${conversation[0]}</div><div class="bubble">${conversation[1]}</div>`;
+    chatBody.classList.add('is-switching');
+  }));
+  const chatControls = [...chatDemo.querySelectorAll('[data-chat-action]')];
+  let chatCycle;
+  const startChatCycle = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearInterval(chatCycle);
+    chatCycle = setInterval(() => {
+      const current = Math.max(0, chatControls.findIndex(control => control.classList.contains('active')));
+      chatControls[(current + 1) % chatControls.length]?.click();
+    }, 2800);
+  };
+  chatDemo.addEventListener('mouseenter', () => clearInterval(chatCycle));
+  chatDemo.addEventListener('mouseleave', startChatCycle);
+  chatDemo.addEventListener('focusin', () => clearInterval(chatCycle));
+  chatDemo.addEventListener('focusout', startChatCycle);
+  startChatCycle();
+}
+
+const motionStage = document.querySelector('.motion-stage');
+if (motionStage) {
+  const scenes = [...motionStage.querySelectorAll('.motion-scene')];
+  let currentScene = 0;
+  let sceneTimer;
+  const showScene = index => {
+    currentScene = index;
+    scenes.forEach((scene, sceneIndex) => scene.classList.toggle('is-active', sceneIndex === index));
+  };
+  const startScenes = () => {
+    clearInterval(sceneTimer);
+    sceneTimer = setInterval(() => showScene((currentScene + 1) % scenes.length), 5000);
+  };
+  showScene(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const stageObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting ? startScenes() : clearInterval(sceneTimer));
+    }, { threshold: .08 });
+    stageObserver.observe(motionStage);
+  }
+}
+
+const nightStage = document.querySelector('.night-stage');
+if (nightStage && !document.querySelector('.hero-night-video')) {
+  const posterImage = nightStage.querySelector(':scope > img');
+  if (posterImage) {
+    const video = document.createElement('video');
+    video.className = 'night-video';
+    video.src = new URL('nexum-ai-night-support.mp4?v=657bf9ab', posterImage.src).href;
+    video.poster = posterImage.src;
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.setAttribute('aria-label', 'Nexum AI responding to customers while the business owner rests');
+    posterImage.replaceWith(video);
+    video.play().catch(() => {});
+  }
+}
+
 const contactForm = document.querySelector('[data-contact-form]');
 const planSelect = contactForm?.querySelector('#plan');
 const selectPlan = plan => {

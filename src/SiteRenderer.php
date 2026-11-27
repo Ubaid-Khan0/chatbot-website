@@ -15,6 +15,10 @@ final class SiteRenderer
         $html = $this->rewriteAssetsAndLinks((string) file_get_contents($file));
         if ($page === 'index' || $page === 'contact') $html = str_replace('data-contact-form', 'data-contact-form-php', $html);
 
+        /* Public pages use the static content in dist/. MongoDB is only contacted
+           when the contact form posts to /api/leads (or for authenticated admin). */
+        return str_replace('</body>', '<script src="/assets/php-site.js"></script></body>', $html);
+        /*
         $plans = $this->store->plans(true);
         $defaultPrices = ['Starter'=>'PKR 150,000','Growth'=>'PKR 300,000','Custom'=>'PKR 600,000+'];
         $defaultDescriptions = [
@@ -58,13 +62,14 @@ final class SiteRenderer
 
         $config = htmlspecialchars(base64_encode((string) json_encode($plans, JSON_UNESCAPED_UNICODE)), ENT_QUOTES, 'UTF-8');
         return str_replace('</body>', '<div hidden data-plan-config="' . $config . '"></div><script src="/assets/php-site.js"></script></body>', $html);
+        */
     }
 
     public function adminPage(array $user): string
     {
         $html = $this->rewriteAssetsAndLinks((string) file_get_contents($this->root . '/dist/admin.html'));
-        $html = str_replace('<script src="/assets/admin.js"></script>', '<script src="/assets/admin-api.js"></script>', $html);
-        $html = str_replace('</head>', '<link rel="stylesheet" href="/assets/admin-live.css?v=blue-hover-border-4"></head>', $html);
+        $html = str_replace('<script src="/assets/admin.js"></script>', '<script src="/assets/admin-api.js?v=project-details-1"></script>', $html);
+        $html = str_replace('</head>', '<link rel="stylesheet" href="/assets/admin-live.css?v=nexum-color-logo-3"></head>', $html);
         $html = str_replace('<head>', '<head><meta name="csrf-token" content="' . htmlspecialchars(Csrf::token(), ENT_QUOTES, 'UTF-8') . '">', $html);
         $html = str_replace('<body>', '<body data-admin-role="' . htmlspecialchars((string) $user['role'], ENT_QUOTES, 'UTF-8') . '" data-admin-name="' . htmlspecialchars((string) $user['name'], ENT_QUOTES, 'UTF-8') . '">', $html);
         $html = str_replace('Frontend admin prototype', 'MongoDB connected', str_replace('Changes are saved only in this browser. Connect Supabase before using real customer data.', 'Authenticated production dashboard. Changes are stored in MongoDB Atlas.', $html));
@@ -82,6 +87,8 @@ final class SiteRenderer
             'href="styles.css"'=>'href="/assets/styles.css"','href="admin.css"'=>'href="/assets/admin.css"',
             'src="script.js"'=>'src="/assets/script.js"','src="admin.js"'=>'src="/assets/admin.js"',
             'href="nexum-chatbot-favicon.png"'=>'href="/assets/nexum-chatbot-favicon.png"','src="nexum-chatbot-favicon.png"'=>'src="/assets/nexum-chatbot-favicon.png"',
+            'src="campaign-always-on.jpeg"'=>'src="/assets/campaign-always-on.jpeg"','src="campaign-loyalty.jpeg"'=>'src="/assets/campaign-loyalty.jpeg"','src="campaign-smarter-websites.jpeg"'=>'src="/assets/campaign-smarter-websites.jpeg"',
+            "url('campaign-always-on.jpeg')"=>"url('/assets/campaign-always-on.jpeg')","url('campaign-loyalty.jpeg')"=>"url('/assets/campaign-loyalty.jpeg')","url('campaign-smarter-websites.jpeg')"=>"url('/assets/campaign-smarter-websites.jpeg')",
             'href="index.html"'=>'href="/"','href="features.html"'=>'href="/#features"','href="solutions.html"'=>'href="/#solutions"','href="pricing.html#'=>'href="/#','href="pricing.html"'=>'href="/#pricing"',
             'href="contact.html?'=>'href="/?','href="contact.html"'=>'href="/#contact"',
         ];

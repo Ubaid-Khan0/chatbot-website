@@ -2,6 +2,14 @@
 
 declare(strict_types=1);
 
+if (PHP_SAPI === 'cli-server') {
+    $requestedPath = parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
+    $publicFile = __DIR__ . '/' . ltrim((string) $requestedPath, '/');
+    if ($requestedPath !== '/' && is_file($publicFile)) {
+        return false;
+    }
+}
+
 use Nexum\Auth;
 use Nexum\Config;
 use Nexum\Csrf;

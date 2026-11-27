@@ -41,9 +41,16 @@
     $('[data-chart]').innerHTML = values.map((v,i) => `<div class="bar-column"><i style="height:${v/max*88}%"></i><small>${['Thu','Fri','Sat','Sun','Mon','Tue','Wed'][i]}</small></div>`).join('');
   }
   function renderLeads() {
+    const header = $('[data-lead-table]')?.closest('table')?.querySelector('thead tr');
+    if (header && !header.querySelector('[data-project-details-heading]')) {
+      const heading = document.createElement('th');
+      heading.dataset.projectDetailsHeading = '';
+      heading.textContent = 'Project details';
+      header.children[3]?.before(heading);
+    }
     const search = ($('[data-search]')?.value || '').toLowerCase(), status = $('[data-status-filter]')?.value, plan = $('[data-plan-filter]')?.value;
-    const list = leads.filter(l => (status === 'all' || l.status === status) && (plan === 'all' || l.plan === plan) && `${l.name} ${l.company} ${l.email}`.toLowerCase().includes(search));
-    $('[data-lead-table]').innerHTML = list.map(l => `<tr><td><div class="lead-person"><span class="lead-avatar">${esc(initials(l.name))}</span><div><b>${esc(l.name)}</b><small>${esc(l.company)}<br>${esc(l.email)}</small></div></div></td><td><span class="plan-pill">${esc(l.plan)}</span></td><td>${age(l.created_at)}</td><td><select data-status-id="${l.id}" ${canEdit?'':'disabled'}>${['New','Contacted','Qualified','Won','Archived'].map(v => `<option ${v===l.status?'selected':''}>${v}</option>`).join('')}</select></td><td>${canEdit?`<button class="row-action" data-archive="${l.id}">Archive</button>`:'View only'}</td></tr>`).join('');
+    const list = leads.filter(l => (status === 'all' || l.status === status) && (plan === 'all' || l.plan === plan) && `${l.name} ${l.company} ${l.email} ${l.message || ''}`.toLowerCase().includes(search));
+    $('[data-lead-table]').innerHTML = list.map(l => `<tr><td><div class="lead-person"><span class="lead-avatar">${esc(initials(l.name))}</span><div><b>${esc(l.name)}</b><small>${esc(l.company)}<br>${esc(l.email)}</small></div></div></td><td><span class="plan-pill">${esc(l.plan)}</span></td><td>${age(l.created_at)}</td><td><div class="lead-project-message">${esc(l.message || 'No project details provided.')}</div></td><td><select data-status-id="${l.id}" ${canEdit?'':'disabled'}>${['New','Contacted','Qualified','Won','Archived'].map(v => `<option ${v===l.status?'selected':''}>${v}</option>`).join('')}</select></td><td>${canEdit?`<button class="row-action" data-archive="${l.id}">Archive</button>`:'View only'}</td></tr>`).join('');
     $('[data-empty]').hidden = list.length > 0;
     $$('[data-status-id]').forEach(s => s.addEventListener('change', () => updateLead(s.dataset.statusId, s.value))); $$('[data-archive]').forEach(b => b.addEventListener('click', () => updateLead(b.dataset.archive,'Archived')));
   }
