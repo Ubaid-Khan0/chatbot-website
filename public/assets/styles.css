@@ -170,3 +170,26 @@ body{background:radial-gradient(circle at 82% 5%,rgba(200,7,7,.16),transparent 2
 @media(prefers-reduced-motion:reduce){.hero-red-chat,.hero-red-typing i{animation:none!important}}
 
 .hero-red-chat{display:none!important}
+
+/* Lift the homepage hero slightly on larger screens. */
+@media(min-width:961px){.home-hero{min-height:700px}.home-hero>.hero-copy,.home-hero>.home-visual{position:relative;top:-30px}}
+
+/* Decorative mascot at the left edge of the homepage hero. */
+#main{position:relative}.hero-mascot{position:absolute;z-index:2;left:max(10px,calc((100vw - 1440px)/2));top:120px;width:420px;height:auto;pointer-events:none;filter:drop-shadow(0 28px 42px rgba(0,0,0,.48)) drop-shadow(0 0 24px rgba(200,7,7,.3))}
+@media(min-width:1181px){.home-hero{padding-left:300px;grid-template-columns:55% 45%}}
+@media(max-width:1180px){.hero-mascot{left:14px;top:520px;width:280px}}
+@media(max-width:650px){.hero-mascot{left:6px;top:510px;width:180px}}
+
+@media(min-width:961px){.home-visual{justify-items:end}}
+@media(min-width:961px){.home-hero>.hero-copy{top:-55px}}
+
+/* Favicon watermark behind the Beyond automation statement. */
+.statement{position:relative;overflow:hidden;isolation:isolate}.statement::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(520px,62vw);aspect-ratio:1;transform:translate(-50%,-50%);background:url("nexum-chatbot-favicon.png") center/contain no-repeat;opacity:.07;filter:drop-shadow(0 0 45px rgba(200,7,7,.38));pointer-events:none}.statement>.shell{position:relative;z-index:1}
+
+/* Mascot watermark behind the Core Capabilities section. */
+#features{isolation:isolate}#features::after{content:"";position:absolute;z-index:-1;right:3%;top:8%;width:min(560px,46vw);aspect-ratio:4/5;background:url("nexum-robot-mascot.png") center/contain no-repeat;opacity:.055;filter:grayscale(.18) drop-shadow(0 0 55px rgba(200,7,7,.3));pointer-events:none}#features>.shell{position:relative;z-index:1}
+
+@media(min-width:1181px){.home-hero>.home-visual{right:-70px}.hero-video-frame{width:480px;max-width:none;aspect-ratio:auto}}
+@media(min-width:1181px) and (max-width:1350px){.home-hero>.home-visual{right:-25px}.hero-video-frame{width:440px}}
+
+.home-hero .hero-copy>.lead{display:none}

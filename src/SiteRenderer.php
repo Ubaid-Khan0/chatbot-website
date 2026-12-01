@@ -83,10 +83,11 @@ final class SiteRenderer
     private function rewriteAssetsAndLinks(string $html): string
     {
         $replacements = [
-            'href="styles.css?v=explore-red-5"'=>'href="/assets/styles.css?v=explore-red-5"','href="admin.css?v=blue-hover-border-4"'=>'href="/assets/admin.css?v=blue-hover-border-4"',
+            'href="styles.css?v=explore-red-15"'=>'href="/assets/styles.css?v=explore-red-15"','href="admin.css?v=blue-hover-border-4"'=>'href="/assets/admin.css?v=blue-hover-border-4"',
             'href="styles.css"'=>'href="/assets/styles.css"','href="admin.css"'=>'href="/assets/admin.css"',
             'src="script.js"'=>'src="/assets/script.js"','src="admin.js"'=>'src="/assets/admin.js"',
             'href="nexum-chatbot-favicon.png"'=>'href="/assets/nexum-chatbot-favicon.png"','src="nexum-chatbot-favicon.png"'=>'src="/assets/nexum-chatbot-favicon.png"',
+            'src="nexum-robot-mascot.png"'=>'src="/assets/nexum-robot-mascot.png"',
             'src="campaign-always-on.jpeg"'=>'src="/assets/campaign-always-on.jpeg"','src="campaign-loyalty.jpeg"'=>'src="/assets/campaign-loyalty.jpeg"','src="campaign-smarter-websites.jpeg"'=>'src="/assets/campaign-smarter-websites.jpeg"',
             "url('campaign-always-on.jpeg')"=>"url('/assets/campaign-always-on.jpeg')","url('campaign-loyalty.jpeg')"=>"url('/assets/campaign-loyalty.jpeg')","url('campaign-smarter-websites.jpeg')"=>"url('/assets/campaign-smarter-websites.jpeg')",
             'href="index.html"'=>'href="/"','href="features.html"'=>'href="/#features"','href="solutions.html"'=>'href="/#solutions"','href="pricing.html#'=>'href="/#','href="pricing.html"'=>'href="/#pricing"',

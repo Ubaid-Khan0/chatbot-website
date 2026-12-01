@@ -14,7 +14,11 @@ final class Database
     public static function connection(): MongoDatabase
     {
         if (self::$database === null) {
-            $client = new Client(Config::require('MONGODB_URI'), [], [
+            $client = new Client(Config::require('MONGODB_URI'), [
+                'serverSelectionTryOnce' => false,
+                'serverSelectionTimeoutMS' => 10000,
+            ], [
+                'disableClientPersistence' => true,
                 'typeMap' => ['root' => 'array', 'document' => 'array', 'array' => 'array'],
             ]);
             self::$database = $client->selectDatabase(Config::get('MONGODB_DATABASE', 'nexum_chatbot'));
